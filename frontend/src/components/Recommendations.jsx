@@ -19,7 +19,7 @@ function Recommendations() {
           Authorization: `Bearer ${localStorage.getItem('token')}`
         }
       })
-      setAthletes(response.data.data || [])
+      setAthletes(response.data.athletes || [])
     } catch {
       setError('Failed to fetch athletes')
     }
