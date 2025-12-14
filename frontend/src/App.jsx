@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useContext } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './App.css'
 import Dashboard from './components/Dashboard'
@@ -7,13 +7,44 @@ import AthleteList from './components/AthleteList'
 import SessionForm from './components/SessionForm'
 import SessionHistory from './components/SessionHistory'
 import Analytics from './components/Analytics'
+import Login from './components/Login'
+import Signup from './components/Signup'
+import { AuthContext } from './contexts/AuthContext'
 
 function App() {
+  const { isAuthenticated, user, login, logout, loading } = useContext(AuthContext)
   const [activeTab, setActiveTab] = useState('dashboard')
   const [refreshTrigger, setRefreshTrigger] = useState(0)
+  const [authView, setAuthView] = useState('login') // 'login' or 'signup'
 
   const triggerRefresh = () => {
     setRefreshTrigger(prev => prev + 1)
+  }
+
+  const handleLoginSuccess = (userData) => {
+    login(userData, localStorage.getItem('token'))
+  }
+
+  if (loading) {
+    return (
+      <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '100vh' }}>
+        <div className="spinner-border" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    )
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <>
+        {authView === 'login' ? (
+          <Login onLoginSuccess={handleLoginSuccess} />
+        ) : (
+          <Signup onSignupSuccess={handleLoginSuccess} />
+        )}
+      </>
+    )
   }
 
   return (
@@ -21,6 +52,15 @@ function App() {
       <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
         <div className="container-fluid">
           <span className="navbar-brand mb-0 h1">🏋️ Athlete Training Management</span>
+          <div className="ms-auto d-flex align-items-center gap-3">
+            <span className="text-light">Welcome, {user?.username || 'User'}!</span>
+            <button 
+              className="btn btn-outline-light btn-sm"
+              onClick={() => logout()}
+            >
+              Logout
+            </button>
+          </div>
         </div>
       </nav>
 

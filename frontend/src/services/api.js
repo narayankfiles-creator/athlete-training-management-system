@@ -9,6 +9,20 @@ const api = axios.create({
   }
 })
 
+// Add Authorization header with token
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('token')
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`
+    }
+    return config
+  },
+  (error) => {
+    return Promise.reject(error)
+  }
+)
+
 // Athletes endpoints
 export const getAthletes = (page = 1, limit = 10) => 
   api.get('/athletes', { params: { page, limit } })

@@ -3,8 +3,10 @@ const express = require('express');
 const cors = require('cors');
 const { connectDB, closeDB } = require('./config/database');
 const logger = require('./config/logger');
+const { authMiddleware } = require('./config/auth');
 
 // Import routes
+const authRoutes = require('./routes/auth');
 const athleteRoutes = require('./routes/athletes');
 const sessionRoutes = require('./routes/sessions');
 const analyticsRoutes = require('./routes/analytics');
@@ -33,11 +35,14 @@ app.use((req, res, next) => {
   next();
 });
 
-// Routes
-app.use('/api/athletes', athleteRoutes);
-app.use('/api/sessions', sessionRoutes);
-app.use('/api/analytics', analyticsRoutes);
-app.use('/api/recommendations', recommendationRoutes);
+// Public routes (no authentication required)
+app.use('/api/auth', authRoutes);
+
+// Protected routes (authentication required)
+app.use('/api/athletes', authMiddleware, athleteRoutes);
+app.use('/api/sessions', authMiddleware, sessionRoutes);
+app.use('/api/analytics', authMiddleware, analyticsRoutes);
+app.use('/api/recommendations', authMiddleware, recommendationRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

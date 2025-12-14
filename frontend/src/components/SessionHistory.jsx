@@ -27,8 +27,8 @@ function SessionHistory() {
     try {
       const response = await getAthletes(1, 100)
       setAthletes(response.data.athletes || [])
-    } catch (err) {
-      console.error('Failed to load athletes', err)
+    } catch (error) {
+      console.error('Failed to load athletes', error)
     }
   }
 
@@ -54,7 +54,7 @@ function SessionHistory() {
       try {
         await deleteSession(id)
         fetchSessions()
-      } catch (err) {
+      } catch {
         setError('Failed to delete session')
       }
     }

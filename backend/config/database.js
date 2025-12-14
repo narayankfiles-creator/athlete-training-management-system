@@ -14,6 +14,8 @@ const connectDB = async () => {
     await db.collection('athletes').createIndex({ email: 1 }, { unique: true });
     await db.collection('training_sessions').createIndex({ athlete_id: 1 });
     await db.collection('training_sessions').createIndex({ date: -1 });
+    await db.collection('users').createIndex({ email: 1 }, { unique: true });
+    await db.collection('users').createIndex({ username: 1 }, { unique: true });
     
     console.log('Connected to MongoDB successfully');
     return db;
