@@ -2,7 +2,7 @@ import { useState } from 'react'
 import axios from 'axios'
 import './Auth.css'
 
-function Signup({ onSignupSuccess }) {
+function Signup({ onSignupSuccess, onLoginClick }) {
   const [formData, setFormData] = useState({
     username: '',
     email: '',
@@ -141,7 +141,7 @@ function Signup({ onSignupSuccess }) {
         </form>
 
         <p className="mt-3 text-center">
-          Already have an account? <a href="#" onClick={(e) => { e.preventDefault(); window.location.hash = '#/login'; }}>Login</a>
+          Already have an account? <a href="#" onClick={(e) => { e.preventDefault(); onLoginClick(); }}>Login</a>
         </p>
       </div>
     </div>

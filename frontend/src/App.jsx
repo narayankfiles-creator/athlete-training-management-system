@@ -7,6 +7,7 @@ import AthleteList from './components/AthleteList'
 import SessionForm from './components/SessionForm'
 import SessionHistory from './components/SessionHistory'
 import Analytics from './components/Analytics'
+import Recommendations from './components/Recommendations'
 import Login from './components/Login'
 import Signup from './components/Signup'
 import { AuthContext } from './contexts/AuthContext'
@@ -25,6 +26,10 @@ function App() {
     login(userData, localStorage.getItem('token'))
   }
 
+  const handleSignupSuccess = (userData) => {
+    login(userData, localStorage.getItem('token'))
+  }
+
   if (loading) {
     return (
       <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '100vh' }}>
@@ -39,9 +44,15 @@ function App() {
     return (
       <>
         {authView === 'login' ? (
-          <Login onLoginSuccess={handleLoginSuccess} />
+          <Login 
+            onLoginSuccess={handleLoginSuccess}
+            onSignupClick={() => setAuthView('signup')}
+          />
         ) : (
-          <Signup onSignupSuccess={handleLoginSuccess} />
+          <Signup 
+            onSignupSuccess={handleSignupSuccess}
+            onLoginClick={() => setAuthView('login')}
+          />
         )}
       </>
     )
@@ -114,6 +125,14 @@ function App() {
               📈 Analytics
             </button>
           </li>
+          <li className="nav-item">
+            <button 
+              className={`nav-link ${activeTab === 'recommendations' ? 'active' : ''}`}
+              onClick={() => setActiveTab('recommendations')}
+            >
+              💡 Recommendations
+            </button>
+          </li>
         </ul>
 
         {activeTab === 'dashboard' && <Dashboard key={refreshTrigger} />}
@@ -122,6 +141,7 @@ function App() {
         {activeTab === 'session' && <SessionForm onSuccess={() => { setActiveTab('history'); triggerRefresh(); }} />}
         {activeTab === 'history' && <SessionHistory key={refreshTrigger} />}
         {activeTab === 'analytics' && <Analytics key={refreshTrigger} />}
+        {activeTab === 'recommendations' && <Recommendations key={refreshTrigger} />}
       </div>
     </div>
   )
