@@ -1,0 +1,27 @@
+/* Athlete List Styles */
+.athlete-list {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.athlete-list h3 {
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.athlete-list .table {
+  margin-bottom: 0;
+}
+
+.athlete-list .btn {
+  margin-right: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.athlete-list .pagination {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
