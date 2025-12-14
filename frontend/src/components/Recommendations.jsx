@@ -20,7 +20,7 @@ function Recommendations() {
         }
       })
       setAthletes(response.data.data || [])
-    } catch (err) {
+    } catch {
       setError('Failed to fetch athletes')
     }
   }
