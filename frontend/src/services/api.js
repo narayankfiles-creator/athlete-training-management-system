@@ -1,58 +1,58 @@
-import axios from 'axios';
+import axios from 'axios'
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = 'http://localhost:5000/api'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json'
   }
-});
+})
 
-// Athlete endpoints
-export const athleteAPI = {
-  getAll: (page = 1, limit = 10) => 
-    api.get('/athletes', { params: { page, limit } }),
-  getById: (id) => 
-    api.get(`/athletes/${id}`),
-  create: (data) => 
-    api.post('/athletes', data),
-  update: (id, data) => 
-    api.put(`/athletes/${id}`, data),
-  delete: (id) => 
-    api.delete(`/athletes/${id}`)
-};
+// Athletes endpoints
+export const getAthletes = (page = 1, limit = 10) => 
+  api.get('/athletes', { params: { page, limit } })
 
-// Session endpoints
-export const sessionAPI = {
-  create: (data) => 
-    api.post('/sessions', data),
-  getAll: (page = 1, limit = 20) => 
-    api.get('/sessions', { params: { page, limit } }),
-  getByAthlete: (athleteId, page = 1, limit = 20) => 
-    api.get(`/sessions/athlete/${athleteId}`, { params: { page, limit } }),
-  update: (id, data) => 
-    api.put(`/sessions/${id}`, data),
-  delete: (id) => 
-    api.delete(`/sessions/${id}`)
-};
+export const getAthleteById = (id) => 
+  api.get(`/athletes/${id}`)
 
-// Analytics endpoints
-export const analyticsAPI = {
-  getWeekly: (athleteId) => 
-    api.get(`/analytics/athlete/${athleteId}/weekly`),
-  getMonthly: (athleteId) => 
-    api.get(`/analytics/athlete/${athleteId}/monthly`),
-  getProgress: (athleteId) => 
-    api.get(`/analytics/athlete/${athleteId}/progress`),
-  getSystemOverview: () => 
-    api.get('/analytics/system/overview')
-};
+export const createAthlete = (data) => 
+  api.post('/athletes', data)
+
+export const updateAthlete = (id, data) => 
+  api.put(`/athletes/${id}`, data)
+
+export const deleteAthlete = (id) => 
+  api.delete(`/athletes/${id}`)
+
+// Sessions endpoints
+export const getSessions = (athleteId, page = 1, limit = 10) => 
+  api.get(`/sessions/athlete/${athleteId}`, { params: { page, limit } })
+
+export const createSession = (data) => 
+  api.post('/sessions', data)
+
+export const updateSession = (id, data) => 
+  api.put(`/sessions/${id}`, data)
+
+export const deleteSession = (id) => 
+  api.delete(`/sessions/${id}`)
+
+// Analytics endpoints - FIXED to match backend routes
+export const getWeeklyAnalytics = (athleteId) => 
+  api.get(`/analytics/athlete/${athleteId}/weekly`)
+
+export const getMonthlyAnalytics = (athleteId) => 
+  api.get(`/analytics/athlete/${athleteId}/monthly`)
+
+export const getProgressAnalytics = (athleteId) => 
+  api.get(`/analytics/athlete/${athleteId}/progress`)
+
+export const getSystemOverview = () => 
+  api.get('/analytics/system/overview')
 
 // Recommendations endpoints
-export const recommendationAPI = {
-  getForAthlete: (athleteId) => 
-    api.get(`/recommendations/${athleteId}`)
-};
+export const getRecommendations = (athleteId) => 
+  api.get(`/recommendations/${athleteId}`)
 
-export default api;
+export default api
