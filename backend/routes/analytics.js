@@ -99,7 +99,7 @@ router.get('/athlete/:athlete_id/monthly', async (req, res) => {
   }
 });
 
-// Get progress metrics (last 3 months comparison)
+// Get progress metrics (last 90 days split into 4 quarters)
 router.get('/athlete/:athlete_id/progress', async (req, res) => {
   try {
     const db = getDB();
@@ -109,37 +109,44 @@ router.get('/athlete/:athlete_id/progress', async (req, res) => {
       return res.status(400).json({ message: 'Invalid athlete ID' });
     }
 
-    const nineDaysAgo = new Date();
-    nineDaysAgo.setDate(nineDaysAgo.getDate() - 90);
+    const ninetyDaysAgo = new Date();
+    ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
 
     const allSessions = await db.collection('training_sessions')
       .find({
         athlete_id,
-        date: { $gte: nineDaysAgo }
+        date: { $gte: ninetyDaysAgo }
       })
       .toArray();
 
-    // Split into 3 periods of 30 days each
+    // Split into 4 quarters of ~22.5 days each
     const periods = [{
-      name: 'Month 1 (Past 90-60 days)',
+      name: 'Q1 (Past 90-67 days)',
       sessions: allSessions.filter(s => {
         const date = new Date(s.date);
         const daysAgo = Math.floor((new Date() - date) / (1000 * 60 * 60 * 24));
-        return daysAgo >= 60 && daysAgo < 90;
+        return daysAgo >= 67 && daysAgo < 90;
       })
     }, {
-      name: 'Month 2 (Past 60-30 days)',
+      name: 'Q2 (Past 67-45 days)',
       sessions: allSessions.filter(s => {
         const date = new Date(s.date);
         const daysAgo = Math.floor((new Date() - date) / (1000 * 60 * 60 * 24));
-        return daysAgo >= 30 && daysAgo < 60;
+        return daysAgo >= 45 && daysAgo < 67;
       })
     }, {
-      name: 'Month 3 (Past 30 days)',
+      name: 'Q3 (Past 45-22 days)',
       sessions: allSessions.filter(s => {
         const date = new Date(s.date);
         const daysAgo = Math.floor((new Date() - date) / (1000 * 60 * 60 * 24));
-        return daysAgo < 30;
+        return daysAgo >= 22 && daysAgo < 45;
+      })
+    }, {
+      name: 'Q4 (Past 22 days)',
+      sessions: allSessions.filter(s => {
+        const date = new Date(s.date);
+        const daysAgo = Math.floor((new Date() - date) / (1000 * 60 * 60 * 24));
+        return daysAgo < 22;
       })
     }];
 
